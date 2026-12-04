@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, records, bars %}
+{% block content %}<section class="page"><div class="wrap"><h1 class="display">Create account</h1>
+<form class="card-form" method="POST">{{ form.hidden_tag() }}{{ field(form.username) }}{{ field(form.email) }}{{ field(form.password) }}{{ field(form.confirm_password) }}<button class="btn solid" style="border-color:var(--ink)" type="submit">Create account</button><p>Already registered? <a href="{{ url_for('login') }}">Log in</a></p></form>
+</div></section>{% endblock %}

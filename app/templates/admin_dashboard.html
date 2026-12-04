@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, records, bars %}
+{% block content %}<section class="page"><div class="wrap"><h1 class="display">Admin</h1>
+<p><a class="btn solid" style="border-color:var(--ink)" href="{{ url_for('analytics_dashboard') }}">Open analytics</a></p>
+{% if alerts %}<h2 class="display">Trend alerts</h2><ul>{% for a in alerts %}<li><b>{{ a.title }}</b>: {{ a.description }}</li>{% endfor %}</ul>{% endif %}
+<h2 class="display">Complaints</h2><p class="live" id="msg" role="status"></p>
+<div class="table-wrap"><table><tr><th>ID</th><th>Title</th><th>By</th><th>Category</th><th>Priority</th><th>Status</th><th></th></tr>
+{% for c in complaints %}<tr><td>#{{ c.id }}</td><td>{{ c.title }}<br><small>{{ c.location }}</small></td><td>{{ c.author.username }}</td><td>{{ c.category }}</td><td>{{ 'Urgent' if c.sentiment == 'Urgent' else 'Routine' }}</td>
+<td><select class="st" aria-label="Status for complaint {{ c.id }}" data-url="{{ url_for('update_complaint_status', complaint_id=c.id) }}">{% for s in ['Pending','In Progress','Resolved','Rejected'] %}<option {{ 'selected' if c.status == s }}>{{ s }}</option>{% endfor %}</select></td>
+<td><a class="danger" href="{{ url_for('delete_complaint', complaint_id=c.id) }}" onclick="return confirm('Delete this complaint?')">Delete</a></td></tr>{% else %}<tr><td colspan="7">No complaints yet.</td></tr>{% endfor %}</table></div>
+<h2 class="display">Users</h2><div class="table-wrap"><table><tr><th>Username</th><th>Email</th><th>Role</th><th></th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td>{{ u.email }}</td><td>{{ 'Admin' if u.is_admin else 'User' }}</td><td>{% if u.id != current_user.id %}<a href="{{ url_for('toggle_admin', user_id=u.id) }}">{{ 'Remove admin' if u.is_admin else 'Make admin' }}</a> · <a class="danger" href="{{ url_for('delete_user', user_id=u.id) }}" onclick="return confirm('Delete this user?')">Delete</a>{% endif %}</td></tr>{% endfor %}</table></div>
+<h2 class="display">Add a public record</h2>
+<form class="card-form" method="POST" action="{{ url_for('add_public_info') }}" enctype="multipart/form-data">{{ form.hidden_tag() }}{{ field(form.name) }}{{ field(form.category) }}{{ field(form.details) }}{{ field(form.picture) }}<button class="btn solid" style="border-color:var(--ink)" type="submit">Add record</button></form>
+</div></section>{% endblock %}
+{% block scripts %}<script>
+document.querySelectorAll('select.st').forEach(s => s.addEventListener('change', async () => {
+  const out = document.getElementById('msg');
+  out.textContent = 'Saving…';
+  try {
+    const r = await fetch(s.dataset.url, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({status: s.value})});
+    out.textContent = (await r.json()).message;
+  } catch (e) { out.textContent = 'Could not update the status.'; }
+}));
+</script>{% endblock %}

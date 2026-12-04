@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title|default('Home') }} | Crime Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="sos"><div class="wrap">In immediate danger? <a href="tel:112">Call 112</a> now. This portal is not monitored in real time.</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{{ url_for('home') }}"><span class="badge" aria-hidden="true">CMS</span>Crime Management System</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="{{ url_for('missing_persons') }}">Missing persons</a></li>
+        <li><a href="{{ url_for('most_wanted') }}">Most wanted</a></li>
+        <li><a href="{{ url_for('unidentified_bodies') }}">Unidentified bodies</a></li>
+        {% if current_user.is_authenticated %}
+          <li><a href="{{ url_for('file_complaint') }}">Report a crime</a></li>
+          <li><a href="{{ url_for('user_dashboard') }}">My dashboard</a></li>
+          {% if current_user.is_admin %}
+            <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+            <li><a href="{{ url_for('analytics_dashboard') }}">Analytics</a></li>
+          {% endif %}
+          <li><a href="{{ url_for('logout') }}">Log out</a></li>
+        {% else %}
+          <li><a href="{{ url_for('login') }}">Log in</a></li>
+          <li><a class="btn-mini" href="{{ url_for('register') }}">Create account</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+    <div class="flash {{ category }}" role="status"><div class="wrap">{{ message }}</div></div>
+  {% endfor %}
+{% endwith %}
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2 class="display">Need help now?</h2>
+      <p>For emergencies call 112. These helplines are free to call.</p>
+    </div>
+    <ul>
+      <li><strong><a href="tel:112">112</a></strong>Emergency</li>
+      <li><strong><a href="tel:1930">1930</a></strong>Cybercrime and online fraud</li>
+      <li><strong><a href="tel:1091">1091</a></strong>Women helpline</li>
+      <li><strong><a href="tel:1098">1098</a></strong>Child helpline</li>
+    </ul>
+  </div>
+</footer>
+
+<!-- assistant -->
+<button class="bot-open" id="botOpen" aria-expanded="false" aria-controls="bot">Ask the assistant</button>
+<div class="bot" id="bot" data-url="{{ url_for('ask_ai') }}" role="dialog" aria-label="Assistant">
+  <header><strong>Assistant</strong><button id="botClose" aria-label="Close assistant">&times;</button></header>
+  <div class="log" id="log" aria-live="polite"><div class="msg bot-m">Hi. Ask me how to report a crime or where to find a list.</div></div>
+  <div class="quick" id="quick">
+    <button>How do I report a crime?</button><button>Check my complaint status</button><button>Missing persons</button><button>Most wanted list</button>
+  </div>
+  <form id="botForm"><input id="botInput" type="text" placeholder="Type your question" aria-label="Your question" autocomplete="off"><button type="submit">Send</button></form>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

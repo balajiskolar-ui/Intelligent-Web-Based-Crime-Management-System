@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, records, bars %}
+{% block content %}<section class="page"><div class="wrap"><h1 class="display">Report a crime</h1>
+<form class="card-form" method="POST">{{ form.hidden_tag() }}{{ field(form.title) }}{{ field(form.location) }}{{ field(form.description) }}<button class="btn solid" style="border-color:var(--ink)" type="submit">Submit complaint</button></form>
+</div></section>{% endblock %}

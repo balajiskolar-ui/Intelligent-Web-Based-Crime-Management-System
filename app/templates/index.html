@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="display">Crime <span>Management System</span></h1>
+      <p class="lead">Report a crime, follow your complaint, and check public notices in one place.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="{{ url_for('file_complaint') }}">Report a crime</a>
+        <a class="btn ghost" href="{{ url_for('most_wanted') }}">See public notices</a>
+      </div>
+    </div>
+
+    <div class="desk">
+      <h2 class="display">Complaint desk</h2>
+      <p class="sub">Describe what happened. We’ll show how the system would tag it.</p>
+      <label for="story" class="sr" style="position:absolute;left:-9999px">Describe the incident</label>
+      <textarea id="story" placeholder="Example: Someone stole my phone near the bus stand. Please help immediately."></textarea>
+      <div class="slip" aria-live="polite">
+        <div><small>Category</small><strong id="cat">Waiting…</strong></div>
+        <div id="urgBox"><small>Priority</small><strong id="urg">Waiting…</strong></div>
+      </div>
+      <ul class="chips" id="chips">
+        <li data-c="Theft">Theft</li><li data-c="Vandalism">Vandalism</li><li data-c="Assault">Assault</li><li data-c="Cybercrime">Cybercrime</li>
+      </ul>
+      <a class="btn solid" href="{{ url_for('file_complaint') }}" style="border-color:var(--ink)">File this complaint</a>
+      <p class="note">Preview only. Nothing is sent until you log in and file a complaint.</p>
+    </div>
+  </div>
+  <div class="tape" aria-hidden="true"></div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <h2 class="display">Public notices</h2>
+    <p class="intro">Records published by the authorities. If you recognise someone or something, report it.</p>
+    <div class="notices">
+      <a class="notice wanted" href="{{ url_for('most_wanted') }}">
+        <div><h3 class="display">Most wanted</h3><p>Photos and details of people the police are looking for.</p></div>
+        <b>View the list</b>
+      </a>
+      <a class="notice missing" href="{{ url_for('missing_persons') }}">
+        <div><h3 class="display">Missing persons</h3><p>Help bring someone home. Check recent reports.</p></div>
+        <b>View reports</b>
+      </a>
+      <a class="notice unid" href="{{ url_for('unidentified_bodies') }}">
+        <div><h3 class="display">Unidentified bodies</h3><p>Help families find answers.</p></div>
+        <b>View records</b>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="display">After you file</h2>
+    <p class="intro">You can follow every step from your dashboard.</p>
+    <ol class="steps">
+      <li><h3>Log in</h3><p>Create a free account so we can link updates to you.</p></li>
+      <li><h3>Describe the incident</h3><p>Add a title, the location, and what happened.</p></li>
+      <li><h3>It’s tagged automatically</h3><p>The system sets a category and marks urgent reports.</p></li>
+      <li><h3>Get status updates</h3><p>Check your dashboard. You’ll also get an email when the status changes.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="block news">
+  <div class="wrap">
+    <h2 class="display">Crime news</h2>
+    <p class="intro">Latest headlines from India Today. Links open the original article.</p>
+    {% if news_articles %}
+      <ul>
+        {% for article in news_articles %}
+          <li><a href="{{ article.link }}" target="_blank" rel="noopener noreferrer">{{ article.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty">News is unavailable right now. Try again in a few minutes.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/home.js') }}" defer></script>{% endblock %}

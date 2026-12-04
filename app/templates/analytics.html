@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, records, bars %}
+{% block content %}<section class="page"><div class="wrap"><h1 class="display">Analytics</h1>
+<div class="two"><div><h2 class="display">By category</h2>{{ bars(category_data) }}</div><div><h2 class="display">By priority</h2>{{ bars(sentiment_data) }}</div></div>
+<h2 class="display">Top locations</h2>{% if location_counts %}<div class="bars">{% for loc, n in location_counts %}<div class="row"><span>{{ loc }}</span><span class="bar" style="width:{{ (n / location_counts[0][1] * 100)|round }}%"></span><b>{{ n }}</b></div>{% endfor %}</div>{% else %}<p class="empty">No data yet.</p>{% endif %}
+</div></section>{% endblock %}

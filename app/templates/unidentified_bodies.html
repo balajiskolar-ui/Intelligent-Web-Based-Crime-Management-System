@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% from "_macros.html" import field, records, bars %}
+{% block content %}<section class="page"><div class="wrap"><h1 class="display">Unidentified bodies</h1>
+{{ records(bodies, "No records have been published yet.") }}
+</div></section>{% endblock %}
